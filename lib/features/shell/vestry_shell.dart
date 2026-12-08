@@ -78,8 +78,11 @@ class _VestryShellState extends ConsumerState<VestryShell> {
 
     return Scaffold(
       appBar: AppBar(
-        leadingWidth: 64,
-        leading: Padding(
+        automaticallyImplyLeading: false,
+        leadingWidth: _tab == 0 ? 0 : 64,
+        leading: _tab == 0
+            ? null
+            : Padding(
           padding: const EdgeInsets.only(left: 20),
           child: IconButton.filledTonal(
             onPressed: () => _goTo(_tab == 0 ? 4 : 0),

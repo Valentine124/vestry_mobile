@@ -40,6 +40,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       }
 
       final appSession = session.requireValue;
+      if (location == '/launch') {
+        if (appSession.setupRequired) return '/setup';
+        return appSession.isSignedIn ? '/app' : '/sign-in';
+      }
       if (appSession.setupRequired &&
           location != '/setup' &&
           !location.startsWith('/invite/') &&
